@@ -62,6 +62,45 @@ app working without a REST client, and calls the same in-memory store.
 
 ## Tests
 
+Unit/integration tests (no server needed):
+
 ```bash
-pytest
+pytest --ignore=tests/e2e
 ```
+
+## End-to-End Tests (Playwright)
+
+Prerequisites: Python 3.13+, and the E2E extras:
+
+```bash
+pip install -r requirements-e2e.txt
+python -m playwright install chromium
+```
+
+The E2E tests drive a real browser against a **running** app on
+`http://127.0.0.1:5000`, so start the app first (locally with `python run.py`,
+or the Docker container below), then in a second terminal:
+
+```bash
+python -m pytest tests/e2e -v --headed
+```
+
+Drop `--headed` to run without a visible browser. To test a different address,
+set `E2E_BASE_URL` (e.g. `E2E_BASE_URL=http://localhost:8080`).
+
+## Docker
+
+Prerequisite: Docker Desktop (Windows/macOS) or Docker Engine (Linux).
+Run these from the `library-management/` folder.
+
+| Step | Command |
+|---|---|
+| Build | `docker build -t cisc327-a4 .` |
+| Run | `docker run --rm -p 5000:5000 cisc327-a4` |
+| Stop | `Ctrl+C` in that terminal, or `docker stop <container-id>` (see `docker ps`) |
+| Pull from Docker Hub | `docker pull <dockerhub-user>/cisc327-a4:latest` |
+
+The container exposes port **5000**; open `http://127.0.0.1:5000/` in a browser.
+
+**Note:** data is kept in memory only, so everything you add is lost when the
+container stops (each `docker run` starts with an empty library).
