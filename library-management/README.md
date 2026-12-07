@@ -98,9 +98,7 @@ Run these from the `library-management/` folder.
 | Build | `docker build -t cisc327-a4 .` |
 | Run | `docker run --rm -p 5000:5000 cisc327-a4` |
 | Stop | `Ctrl+C` in that terminal, or `docker stop <container-id>` (see `docker ps`) |
-| Pull from Docker Hub | `docker pull <dockerhub-user>/cisc327-a4:latest` |
+| Pull from Docker Hub | `docker pull bharatjassal/cisc327-a4:latest` |
 
 The container exposes port **5000**; open `http://127.0.0.1:5000/` in a browser.
-
-**Note:** data is kept in memory only, so everything you add is lost when the
-container stops (each `docker run` starts with an empty library).
+Public image: https://hub.docker.com/r/bharatjassal/cisc327-a4 (run it with `docker run --rm -p 5000:5000 bharatjassal/cisc327-a4:latest`).
