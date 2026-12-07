@@ -102,3 +102,6 @@ Run these from the `library-management/` folder.
 
 The container exposes port **5000**; open `http://127.0.0.1:5000/` in a browser.
 Public image: https://hub.docker.com/r/bharatjassal/cisc327-a4 (run it with `docker run --rm -p 5000:5000 bharatjassal/cisc327-a4:latest`).
+
+**Note:** data is kept in memory only, so everything you add is lost when the
+container stops (each `docker run` starts with an empty library).
